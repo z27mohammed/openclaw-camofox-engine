@@ -1,0 +1,16 @@
+# ~/.config/systemd/user/camofox.service
+[Unit]
+Description=Camofox (Camoufox) browser server for OpenClaw
+
+[Service]
+WorkingDirectory=%h/.openclaw/extensions/camofox-browser
+# BROWSER_IDLE_TIMEOUT_MS=0 keeps the browser warm (a cold start takes ~10 s and the
+# first OpenClaw browser call would time out). RSS threshold: the default 1500 MB can
+# kill the browser mid-startup.
+Environment=CAMOFOX_PORT=9377 BROWSER_RSS_RESTART_THRESHOLD_MB=2800 BROWSER_IDLE_TIMEOUT_MS=0
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
